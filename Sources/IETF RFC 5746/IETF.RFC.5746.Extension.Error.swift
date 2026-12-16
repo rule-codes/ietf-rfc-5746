@@ -1,0 +1,23 @@
+public import Binary
+public import IETF_RFC_8446
+
+extension IETF.RFC.`5746`.Extension {
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+        case renegotiatedConnectionTooLong(_ count: Int)
+
+        case mismatch(_ renegotiatedConnection: [Byte])
+
+        case truncated
+
+        case trailingData(_ remaining: Int)
+    }
+}
+
+extension IETF.RFC.`5746`.Extension.Error {
+    public var alert: IETF.RFC.`8446`.Alert.Description {
+        switch self {
+        case .mismatch: .handshakeFailure
+        case .renegotiatedConnectionTooLong, .truncated, .trailingData: .decodeError
+        }
+    }
+}
