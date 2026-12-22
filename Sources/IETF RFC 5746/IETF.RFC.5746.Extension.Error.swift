@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`5746`.Extension {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case renegotiatedConnectionTooLong(_ count: Int)
 
         case mismatch(_ renegotiatedConnection: [Byte])
@@ -21,3 +21,5 @@ extension IETF.RFC.`5746`.Extension.Error {
         }
     }
 }
+
+extension IETF.RFC.`5746`.Extension.Error: Swift.Hashable {}
