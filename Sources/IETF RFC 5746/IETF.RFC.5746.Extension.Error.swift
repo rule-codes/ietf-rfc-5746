@@ -1,5 +1,5 @@
 public import Binary
-public import IETF_RFC_8446
+public import IETF_RFC_9846
 
 extension IETF.RFC.`5746`.Extension {
     @frozen public enum Error: Swift.Error, Equatable {
@@ -14,7 +14,7 @@ extension IETF.RFC.`5746`.Extension {
 }
 
 extension IETF.RFC.`5746`.Extension.Error {
-    public var alert: IETF.RFC.`8446`.Alert.Description {
+    public var alert: IETF.RFC.`9846`.Alert.Description {
         switch self {
         case .mismatch: .handshakeFailure
         case .renegotiatedConnectionTooLong, .truncated, .trailingData: .decodeError

@@ -1,5 +1,5 @@
 public import Binary
-public import IETF_RFC_8446
+public import IETF_RFC_9846
 
 extension IETF.RFC.`5746` {
     @frozen public struct Extension: Hashable {
@@ -19,13 +19,13 @@ extension IETF.RFC.`5746` {
 }
 
 extension IETF.RFC.`5746`.Extension {
-    public static let extensionType = IETF.RFC.`8446`.ExtensionType(rawValue: 0xFF01)
+    public static let extensionType = IETF.RFC.`9846`.ExtensionType(rawValue: 0xFF01)
 
     public static let initial = Self(__unchecked: (), renegotiatedConnection: [])
 
-    public var extensionData: IETF.RFC.`8446`.Extension.Data {
-        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: bytes)
+    public var extensionData: IETF.RFC.`9846`.Extension.Data {
+        get throws(IETF.RFC.`9846`.Extension.Data.Error) {
+            try IETF.RFC.`9846`.Extension.Data(type: Self.extensionType, data: bytes)
         }
     }
 
