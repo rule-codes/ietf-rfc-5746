@@ -22,13 +22,43 @@ extension `IETF.RFC.5746 Tests` {
         }
 
         @Test
+        func `The body is the length in one octet and then the connection`() throws {
+            let connection = [Byte(1), Byte(2), Byte(3)]
+            let value = try IETF.RFC.`5746`.Extension(renegotiatedConnection: connection)
+            #expect(value.bytes == [Byte(3), Byte(1), Byte(2), Byte(3)])
+            #expect(try IETF.RFC.`5746`.Extension(binary: value.bytes) == value)
+        }
+
+        @Test
+        func `A connection holds at most 255 octets, what its length octet can say`() throws {
+            let longest = Array(repeating: Byte(1), count: 255)
+            let value = try IETF.RFC.`5746`.Extension(renegotiatedConnection: longest)
+            #expect(value.bytes == [Byte(255)] + longest)
+            #expect(throws: IETF.RFC.`5746`.Extension.Error.renegotiatedConnectionTooLong(256)) {
+                try IETF.RFC.`5746`.Extension(renegotiatedConnection: longest + [Byte(1)])
+            }
+        }
+
+        @Test
         func `A body that is short or long is refused`() {
+            #expect(throws: IETF.RFC.`5746`.Extension.Error.truncated) {
+                try IETF.RFC.`5746`.Extension(binary: [Byte]())
+            }
             #expect(throws: IETF.RFC.`5746`.Extension.Error.truncated) {
                 try IETF.RFC.`5746`.Extension(binary: [Byte(2), Byte(1)])
             }
             #expect(throws: IETF.RFC.`5746`.Extension.Error.trailingData(1)) {
                 try IETF.RFC.`5746`.Extension(binary: [Byte(1), Byte(1), Byte(1)])
             }
+        }
+
+        @Test(arguments: [
+            IETF.RFC.`5746`.Extension.Error.renegotiatedConnectionTooLong(256),
+            .truncated,
+            .trailingData(1),
+        ])
+        func `A malformed extension is answered with decode_error`(error: IETF.RFC.`5746`.Extension.Error) {
+            #expect(error.alert == .decodeError)
         }
     }
 
